@@ -45,6 +45,12 @@ flowchart LR
 ```
 
 - [AppHost.cs](code:src/MiniShop.AppHost/AppHost.cs) popisuje aplikaci jako kód: kdo existuje a kdo potřebuje koho.
+  Od Aspire 17 je AppHost obyčejný projekt (`Microsoft.NET.Sdk` + balíček `Aspire.Hosting.AppHost`) a služby registruje
+  cestou k projektu – `AddDotnetProject("web", "../MiniShop.Web/MiniShop.Web.csproj")` místo `AddProject<Projects.…>`.
+- Orchestrátor (DCP – spouští kontejnery a procesy) a dashboard bere Aspire 17 z **Aspire CLI bundle**. Instalovat CLI
+  není nutné: první build AppHostu si stáhne `aspire.cli` ve stejné verzi přes `dotnet dnx` a bundle připraví do
+  `~/.aspire` (chce to síť, chvíli trvá). Nainstalované CLI (`irm https://aspire.dev/install.ps1 | iex`) build použije také.
+  Potřeba je .NET 10 SDK podle `global.json` – se samotným SDK 11 se nic nesestaví.
 - Heslo k RabbitMQ vygeneruje Aspire a uloží do *user secrets* AppHostu; služby ho dostanou v connection stringu.
 - Kontejner RabbitMQ je **persistentní** – po zastavení AppHostu běží dál (fronty přežijí restart). Pozor: zastavení
   AppHostu nechá běžet kontejner `messaging-…`.

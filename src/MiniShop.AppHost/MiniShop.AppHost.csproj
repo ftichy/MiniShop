@@ -1,25 +1,24 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.6.1">
+<Project Sdk="Microsoft.NET.Sdk">
   <!-- Krok 10B: .NET Aspire orchestrátor. Jedním "dotnet run" spustí RabbitMQ (kontejner v Dockeru),
-       službu skladu (Inventory.Api) a Web, předá jim adresy a otevře dashboard se stavem a logy. -->
+       službu skladu (Inventory.Api) a Web, předá jim adresy a otevře dashboard se stavem a logy.
+       Aspire 17: obyčejné Microsoft.NET.Sdk + balíček Aspire.Hosting.AppHost (Aspire.AppHost.Sdk je zastaralé – ASPIRE012).
+       Orchestrátor (DCP) a dashboard bere z Aspire CLI bundle (od 17 povinné – ASPIRE013): když CLI na počítači není,
+       build si stáhne aspire.cli ve stejné verzi přes "dotnet dnx" a bundle připraví sám (~/.aspire). -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <!-- Dashboard a DCP bereme z NuGet balíčků Aspire, Aspire CLI není potřeba. -->
-    <AspireUseCliBundle>false</AspireUseCliBundle>
-    <NoWarn>$(NoWarn);ASPIRE010</NoWarn>
+    <IsAspireHost>true</IsAspireHost>
     <UserSecretsId>8b6c2a4e-6d3f-4f7e-9f61-3b1a7e2c5d10</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\MiniShop.Web\MiniShop.Web.csproj" />
-    <ProjectReference Include="..\MiniShop.Inventory.Api\MiniShop.Inventory.Api.csproj" />
-    <ProjectReference Include="..\MiniShop.Reporting.Api\MiniShop.Reporting.Api.csproj" />
-    <ProjectReference Include="..\MiniShop.Notifications.Api\MiniShop.Notifications.Api.csproj" />
-    <ProjectReference Include="..\MiniShop.CarrierSimulator\MiniShop.CarrierSimulator.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="17.0.1" />
-    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.2" />
+    <!-- Služby se registrují cestou k projektu (AddDotnetProject) – AppHost na ně nemá ProjectReference. -->
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="17.0.2" />
     <!-- Opravená verze tranzitivní závislosti Aspire (GHSA-qhrr-8q5h-9q3h). -->
     <PackageReference Include="MessagePack" Version="4.1.1" />
+    <!-- Opravená verze tranzitivní závislosti Aspire 17 (GHSA-r5w3-c3gf-w53h, < 18.1.2). -->
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
     <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="11.0.1" />
   </ItemGroup>

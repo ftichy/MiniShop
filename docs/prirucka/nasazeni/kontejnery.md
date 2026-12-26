@@ -81,9 +81,9 @@ Co dřív dělal Aspire AppHost, dělá teď [compose.yaml](code:deploy/compose.
 | --- | --- |
 | `AddRabbitMQ(...)` | služba `rabbitmq` (image `rabbitmq:4-management`) |
 | `AddPostgres(...).AddDatabase("minishop")` | služba `postgres` (image `postgres:18-alpine`, škálování krok 3 – běží vždy, služby na ni přepne `DATABASE_PROVIDER`; viz [Databáze](../architektura/databaze.md)) |
-| `AddProject<...>("inventory-api")` | služba `inventory-api` – jméno je zároveň DNS adresa v síti |
-| `AddProject<...>("reporting-api")` | služba `reporting-api` (mikroservisy M1; Web na ni nečeká – bez ní běží, jen přehled tržeb hlásí nedostupnost) |
-| `AddProject<...>("notifications-api")` | služba `notifications-api` (mikroservisy M2C; volá interní API Webu přes `Services__web__http__0`, Web na ni nečeká) |
+| `AddDotnetProject("inventory-api", "../…csproj")` | služba `inventory-api` – jméno je zároveň DNS adresa v síti |
+| `AddDotnetProject("reporting-api", "../…csproj")` | služba `reporting-api` (mikroservisy M1; Web na ni nečeká – bez ní běží, jen přehled tržeb hlásí nedostupnost) |
+| `AddDotnetProject("notifications-api", "../…csproj")` | služba `notifications-api` (mikroservisy M2C; volá interní API Webu přes `Services__web__http__0`, Web na ni nečeká) |
 | `WithReference(messaging)` | proměnná `ConnectionStrings__messaging` |
 | `WithReference(inventoryApi)` | proměnná `Services__inventory-api__http__0` |
 | `WithReference(reportingApi)` | proměnná `Services__reporting-api__http__0` |

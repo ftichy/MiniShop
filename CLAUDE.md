@@ -50,7 +50,7 @@ docs/                        EDA-roadmap.md, kroky/ (souhrny hotových kroků), 
 ## Příkazy
 - Build: `dotnet build MiniShop.slnx`
 - Testy: `dotnet test MiniShop.slnx` (potřebuje Docker – Testcontainers spustí PostgreSQL)
-- Spuštění (krok 10B): `dotnet run --project src/MiniShop.AppHost` – Aspire spustí RabbitMQ, PostgreSQL, Inventory.Api (7181) a Web (7180),
+- Spuštění (krok 10B): `dotnet run --project src/MiniShop.AppHost` (Aspire 17: `Microsoft.NET.Sdk` + `Aspire.Hosting.AppHost`, služby `AddDotnetProject(jméno, cesta)`, DCP a dashboard z Aspire CLI bundle – build si ho stáhne přes `dotnet dnx` do `~/.aspire`; `AspireUseCliBundle=false` už nejde – ASPIRE013) – Aspire spustí RabbitMQ, PostgreSQL, Inventory.Api (7181) a Web (7180),
   dashboard https://localhost:17180 (přihlašovací odkaz v konzoli). Potřebuje Docker.
 - Bez Aspire: `docker start minishop-rabbit` (poprvé
   `docker run -d --name minishop-rabbit -p 5672:5672 -p 15672:15672 rabbitmq:4-management`; UI http://localhost:15672, guest/guest),

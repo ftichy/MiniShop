@@ -71,7 +71,9 @@ services:
   # Cloud krok 11: samostatný Aspire dashboard. Telemetrii drží jen v paměti (restart = prázdný).
   # Lokálně http://localhost:18888, na VM https://dashboard.<doména> přes Caddy s heslem (compose.cloud.yaml).
   aspire-dashboard:
-    image: mcr.microsoft.com/dotnet/aspire-dashboard:13.6
+    # Od Aspire 17 nový registr – starý mcr.microsoft.com/dotnet/aspire-dashboard skončil u 13.6.
+    # Tag 17.0 = nejnovější oprava 17.0.x; porty beze změny (UI 18888, OTLP gRPC 18889, nově i OTLP/HTTP 18890).
+    image: mcr.microsoft.com/aspire/dashboard:17.0
     restart: unless-stopped
     environment:
       DASHBOARD__APPLICATIONNAME: MiniShop

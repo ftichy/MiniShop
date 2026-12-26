@@ -88,7 +88,7 @@ Co dřív dělal Aspire AppHost, dělá teď [compose.yaml](code:deploy/compose.
 | `WithReference(inventoryApi)` | proměnná `Services__inventory-api__http__0` |
 | `WithReference(reportingApi)` | proměnná `Services__reporting-api__http__0` |
 | `WaitFor(...)` | `depends_on` + `condition: service_healthy` |
-| dashboard | služba `aspire-dashboard` (image `mcr.microsoft.com/dotnet/aspire-dashboard`) |
+| dashboard | služba `aspire-dashboard` (image `mcr.microsoft.com/aspire/dashboard:17.0`, do Aspire 13.6 `mcr.microsoft.com/dotnet/aspire-dashboard`) |
 
 Důležité detaily:
 

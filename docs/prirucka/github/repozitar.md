@@ -29,7 +29,9 @@ Před zveřejněním se prošla celá historie nástrojem **gitleaks** – nena�
 
 - **NuGet** balíčky všech projektů,
 - **GitHub Actions** použité ve workflow,
-- **Docker** základní image v Dockerfile všech služeb.
+- **Docker** základní image v Dockerfile všech služeb,
+- **Docker Compose** image infrastruktury v `deploy/` (Aspire dashboard, PostgreSQL, RabbitMQ, Caddy, Alloy, Mailpit) –
+  jen opravy a menší verze; hlavní verze ne (PostgreSQL 18 → 19 = převod dat, dashboard se mění spolu s Aspire v AppHostu).
 
 **Všechno přijde v jednom PR** (od 26. 11. 2026 skupina `weekly` napříč ekosystémy – `multi-ecosystem-groups`).
 Dřív chodil PR za každou skupinu a každý balík mimo skupinu; každý se musel sloučit zvlášť, po sloučení prvního byly

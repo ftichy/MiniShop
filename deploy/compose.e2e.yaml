@@ -15,7 +15,7 @@ name: minishop
 
 services:
   mailpit:
-    image: axllent/mailpit:v1.31.4
+    image: axllent/mailpit:v1.35.1
     restart: "no"
     ports:
       # Webové rozhraní + API (/api/v1/…) jen z tohoto počítače; SMTP (1025) je jen v síti Compose.

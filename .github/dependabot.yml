@@ -54,3 +54,13 @@ updates:
     ignore:
       - dependency-name: "dotnet/*"
         update-types: ["version-update:semver-major"]
+
+  # Image infrastruktury v Compose (Aspire dashboard, PostgreSQL, RabbitMQ, Caddy, Alloy, Mailpit).
+  # Hlavní verze nikdy automaticky: PostgreSQL 18 → 19 = převod dat, dashboard = spolu s Aspire v AppHostu.
+  - package-ecosystem: docker-compose
+    directory: /deploy
+    multi-ecosystem-group: weekly
+    patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

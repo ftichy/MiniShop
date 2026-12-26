@@ -11,7 +11,7 @@ order: 1
 
 {{auto:nuget-packages}}
 
-Projekt `MiniShop.AppHost` (balíčky `Aspire.Hosting.RabbitMQ`, `Aspire.Hosting.PostgreSQL`, `MessagePack`) a testy se do Webu nenasazují, proto
+Projekt `MiniShop.AppHost` (balíčky `Aspire.Hosting.AppHost`, `Aspire.Hosting.Dotnet`, `Aspire.Hosting.RabbitMQ`, `Aspire.Hosting.PostgreSQL`, `MessagePack`, `YamlDotNet`) a testy se do Webu nenasazují, proto
 v tabulce nejsou – jsou popsané níže.
 
 ## Platforma
@@ -46,8 +46,9 @@ v tabulce nejsou – jsou popsané níže.
 | **Serilog** (Serilog.AspNetCore, Serilog.Sinks.File) | strukturované logy do konzole, souboru a OpenTelemetry | konfigurace v `appsettings`, denní soubory, jeden řádek na HTTP požadavek | [serilog.net](https://serilog.net/) |
 | **Microsoft.Extensions.Http.Resilience** | opakování, timeout a circuit breaker pro HTTP klienta skladu | postavené na [Polly](https://www.pollydocs.org/); výpadek skladu neshodí stránku | [docs](https://learn.microsoft.com/dotnet/core/resilience/http-resilience) |
 | **Microsoft.Extensions.ServiceDiscovery** | najde adresu služby podle jména `inventory-api` | adresu dodá Aspire nebo Compose, kód se nemění | [docs](https://learn.microsoft.com/dotnet/core/extensions/service-discovery) |
-| **.NET Aspire** (Aspire.AppHost.Sdk, Aspire.Hosting.RabbitMQ, Aspire.Hosting.PostgreSQL) | lokální orchestrace: RabbitMQ, PostgreSQL, služby, dashboard | jeden příkaz pro celé prostředí; viz [Lokální vývoj](../nasazeni/lokalne.md) | [docs](https://learn.microsoft.com/dotnet/aspire/) |
+| **.NET Aspire 17** (Aspire.Hosting.AppHost, Aspire.Hosting.Dotnet, Aspire.Hosting.RabbitMQ, Aspire.Hosting.PostgreSQL; orchestrátor DCP a dashboard z **Aspire CLI bundle** – build si ho připraví sám přes `dotnet dnx`) | lokální orchestrace: RabbitMQ, PostgreSQL, služby, dashboard | jeden příkaz pro celé prostředí; viz [Lokální vývoj](../nasazeni/lokalne.md) | [docs](https://learn.microsoft.com/dotnet/aspire/) |
 | **MessagePack** | tranzitivní závislost Aspire, připnutá na opravenou verzi | bezpečnostní oprava (GHSA-qhrr-8q5h-9q3h) | [GitHub](https://github.com/MessagePack-CSharp/MessagePack-CSharp) |
+| **YamlDotNet** | tranzitivní závislost Aspire 17, připnutá na opravenou verzi (jen AppHost) | bezpečnostní oprava (GHSA-r5w3-c3gf-w53h, verze pod 18.1.2) | [GitHub](https://github.com/aaubry/YamlDotNet) |
 
 ## Testy
 

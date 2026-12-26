@@ -25,7 +25,7 @@ var paymentsWebhookSecret = builder.AddParameter("payments-webhook-secret",
     new GenerateParameterDefault { MinLength = 64, Special = false }, secret: true, persist: true);
 
 // Služba skladu: vlastní proces, vlastní inventory.db, fronta minishop.inventory.
-var inventoryApi = builder.AddProject<Projects.MiniShop_Inventory_Api>("inventory-api")
+var inventoryApi = builder.AddDotnetProject("inventory-api", "../MiniShop.Inventory.Api/MiniShop.Inventory.Api.csproj")
     .WithReference(messaging)
     .WithEnvironment("InventoryApi__ApiKey", inventoryApiKey)
     .WaitFor(messaging)
@@ -36,7 +36,7 @@ var inventoryApi = builder.AddProject<Projects.MiniShop_Inventory_Api>("inventor
 // servisním klíčem – uniklý klíč skladu ji neotevře.
 var reportingApiKey = builder.AddParameter("reporting-api-key",
     new GenerateParameterDefault { MinLength = 64, Special = false }, secret: true, persist: true);
-var reportingApi = builder.AddProject<Projects.MiniShop_Reporting_Api>("reporting-api")
+var reportingApi = builder.AddDotnetProject("reporting-api", "../MiniShop.Reporting.Api/MiniShop.Reporting.Api.csproj")
     .WithReference(messaging)
     .WithEnvironment("ReportingApi__ApiKey", reportingApiKey)
     .WaitFor(messaging)
@@ -58,7 +58,7 @@ var mailpitSmtp = mailpit.GetEndpoint("smtp");
 // z interního API Webu (reference na Web níže – Web a Notifications se znají navzájem, proto bez WaitFor).
 var notificationsApiKey = builder.AddParameter("notifications-api-key",
     new GenerateParameterDefault { MinLength = 64, Special = false }, secret: true, persist: true);
-var notificationsApi = builder.AddProject<Projects.MiniShop_Notifications_Api>("notifications-api")
+var notificationsApi = builder.AddDotnetProject("notifications-api", "../MiniShop.Notifications.Api/MiniShop.Notifications.Api.csproj")
     .WithReference(messaging)
     .WithEnvironment("NotificationsApi__ApiKey", notificationsApiKey)
     .WithEnvironment("WebInternalApi__ApiKey", webInternalApiKey)
@@ -71,7 +71,7 @@ var notificationsApi = builder.AddProject<Projects.MiniShop_Notifications_Api>("
     .WithModuleDatabase(database);
 
 // Web = služba Ordering + UI. WithReference(inventoryApi) → Web najde sklad pod jménem "inventory-api".
-var web = builder.AddProject<Projects.MiniShop_Web>("web")
+var web = builder.AddDotnetProject("web", "../MiniShop.Web/MiniShop.Web.csproj")
     .WithReference(messaging)
     .WithReference(inventoryApi)
     .WithReference(reportingApi)
@@ -98,7 +98,7 @@ var carrierApiKey = builder.AddParameter("carrier-api-key",
     new GenerateParameterDefault { MinLength = 64, Special = false }, secret: true, persist: true);
 var carrierWebhookSecret = builder.AddParameter("carrier-webhook-secret",
     new GenerateParameterDefault { MinLength = 64, Special = false }, secret: true, persist: true);
-var carrierSim = builder.AddProject<Projects.MiniShop_CarrierSimulator>("carrier-sim")
+var carrierSim = builder.AddDotnetProject("carrier-sim", "../MiniShop.CarrierSimulator/MiniShop.CarrierSimulator.csproj")
     .WithEnvironment("Carrier__ApiKey", carrierApiKey)
     .WithEnvironment("Carrier__WebhookSecret", carrierWebhookSecret)
     // E-shop krok 26C: kam posílat webhooky o stavu zásilky (HTTP adresa Webu, kterou Aspire přidělí).
@@ -117,7 +117,8 @@ builder.Build().Run();
 internal static class ModuleDatabaseResourceExtensions
 {
     /// <summary>Škálování krok 1: služba dostane PostgreSQL (ConnectionStrings:minishop) a počká, až poběží.</summary>
-    public static IResourceBuilder<ProjectResource> WithModuleDatabase(
-        this IResourceBuilder<ProjectResource> service, IResourceBuilder<PostgresDatabaseResource> database) =>
+    public static IResourceBuilder<T> WithModuleDatabase<T>(
+        this IResourceBuilder<T> service, IResourceBuilder<PostgresDatabaseResource> database)
+        where T : IResourceWithEnvironment, IResourceWithWaitSupport =>
         service.WithReference(database).WaitFor(database);
 }

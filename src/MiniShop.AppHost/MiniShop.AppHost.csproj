@@ -16,7 +16,7 @@
     <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="17.0.2" />
     <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="17.0.2" />
     <!-- Opravená verze tranzitivní závislosti Aspire (GHSA-qhrr-8q5h-9q3h). -->
-    <PackageReference Include="MessagePack" Version="4.1.1" />
+    <PackageReference Include="MessagePack" Version="4.1.2" />
     <!-- Opravená verze tranzitivní závislosti Aspire 17 (GHSA-r5w3-c3gf-w53h, < 18.1.2). -->
     <PackageReference Include="YamlDotNet" Version="18.1.2" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Binder" Version="11.0.1" />
